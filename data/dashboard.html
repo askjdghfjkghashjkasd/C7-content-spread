@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>C7 内容传播 · 数据截图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1200px; height: 760px; padding: 44px 52px;
+    background: #0d1117; color: #e6edf3;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 28px; }
+  h1 { font-size: 30px; font-weight: 700; letter-spacing: .5px; }
+  h1 span { color: #58a6ff; }
+  .sub { font-size: 14px; color: #8b949e; margin-top: 8px; }
+  .stamp { font-size: 13px; color: #8b949e; text-align: right; line-height: 1.7; }
+  .stamp b { color: #3fb950; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 26px; }
+  .card {
+    background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .card .k { font-size: 13px; color: #8b949e; margin-bottom: 10px; }
+  .card .v { font-size: 40px; font-weight: 700; line-height: 1; }
+  .card .u { font-size: 15px; font-weight: 400; color: #8b949e; margin-left: 3px; }
+  .c-blue { color: #58a6ff; } .c-green { color: #3fb950; }
+  .c-yellow { color: #d29922; } .c-red { color: #f85149; }
+  .panel { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 22px 24px; }
+  .panel h2 { font-size: 15px; color: #8b949e; font-weight: 500; margin-bottom: 18px; letter-spacing: .3px; }
+  .bar { display: flex; align-items: center; margin-bottom: 15px; font-size: 14px; }
+  .bar .name { width: 132px; color: #c9d1d9; }
+  .bar .track { flex: 1; height: 22px; background: #0d1117; border-radius: 4px; overflow: hidden; margin-right: 14px; }
+  .bar .fill { height: 100%; border-radius: 4px; }
+  .bar .num { width: 96px; text-align: right; color: #8b949e; font-variant-numeric: tabular-nums; }
+  .foot { display: flex; justify-content: space-between; margin-top: 22px; font-size: 12px; color: #6e7681; }
+  .legend { display: flex; gap: 20px; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <h1>C7 内容传播 · <span>挑战交付数据</span></h1>
+      <div class="sub">数据来源：EduSeed 课程平台 list-challenges / list-my-submissions 实时接口</div>
+    </div>
+    <div class="stamp">
+      采集时间 2026-12-02<br>
+      数据状态 <b>● 真实接口返回</b>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="k">平台挑战总数</div><div class="v c-blue">21<span class="u">个</span></div></div>
+    <div class="card"><div class="k">已提交挑战</div><div class="v c-green">17<span class="u">个</span></div></div>
+    <div class="card"><div class="k">挑战覆盖率</div><div class="v c-blue">85<span class="u">%</span></div></div>
+    <div class="card"><div class="k">待教师评审</div><div class="v c-yellow">14<span class="u">条</span></div></div>
+  </div>
+
+  <div class="panel">
+    <h2>提交状态分布（共 17 条提交记录）</h2>
+    <div class="bar">
+      <div class="name">待评审 pendingReview</div>
+      <div class="track"><div class="fill" style="width:82.4%;background:#d29922"></div></div>
+      <div class="num">14 条 · 82.4%</div>
+    </div>
+    <div class="bar">
+      <div class="name">需返修 needsRevision</div>
+      <div class="track"><div class="fill" style="width:17.6%;background:#f85149"></div></div>
+      <div class="num">3 条 · 17.6%</div>
+    </div>
+    <div class="bar">
+      <div class="name">已完成 completed</div>
+      <div class="track"><div class="fill" style="width:1%;background:#3fb950"></div></div>
+      <div class="num">0 条 · 0%</div>
+    </div>
+    <div class="bar">
+      <div class="name">未提交缺口</div>
+      <div class="track"><div class="fill" style="width:15%;background:#58a6ff"></div></div>
+      <div class="num">3 个挑战</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="legend">
+      <span><i style="background:#d29922"></i>待评审</span>
+      <span><i style="background:#f85149"></i>需返修</span>
+      <span><i style="background:#3fb950"></i>已完成</span>
+      <span><i style="background:#58a6ff"></i>未提交</span>
+    </div>
+    <div>说明：提交 ≠ 完成，平台 completedCount 仍为 0，全部待教师评审</div>
+  </div>
+</body>
+</html>
